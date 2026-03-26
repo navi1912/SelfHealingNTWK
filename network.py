@@ -1,0 +1,14 @@
+import networkx as nx
+import random
+
+def build_network():
+    G = nx.Graph()
+    for i in range(10):
+        G.add_node(i)
+    edges = [(0,1),(0,2),(1,3),(2,3),(3,4),(4,5),(5,6),(5,7),(6,8),(7,8),(8,9),(4,9)]
+    for u, v in edges:
+        G.add_edge(u, v, latency=random.uniform(1,10),
+                         bandwidth=random.uniform(10,100),
+                         loss=random.uniform(0,0.1),
+                         active=True)
+    return G
